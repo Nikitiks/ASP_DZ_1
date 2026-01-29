@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <form class="col-4 mx-auto" name="formPage">
+        <h2>Form invite</h2>
+        <div class="mb-3">
+            <label class="form-label" for="name">Name:</label>
+            <input class="form-control" name="name" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="email">Email:</label>
+            <input class="form-control" name="email" type="email" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="phone">Phone:</label>
+            <input class="form-control" name="phone" type="tel" />
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-sm btn-primary">Send an invitation</button>
+        </div>
+    </form>
+    <script>
+        const form = document.forms["formPage"];
+
+        async function SubmitUser() {
+            
+            const name = form.elements["name"].value;
+            const email = form.elements["email"].value;
+            const phone = form.elements["phone"].value;
+
+            if (!name.trim() || !email.trim() || !phone)
+                return;
+
+            const response = await fetch("/api/user", {
+                method: "POST",
+                headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    phone
+                })
+            });
+            const result = await response.json();
+
+            localStorage.setItem("user", JSON.stringify(result));
+
+            location.href = "tanksPage.html";
+        }
+
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            SubmitUser();
+        });
+
+    </script>
+</body>
+</html>

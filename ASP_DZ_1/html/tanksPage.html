@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="d-grid justify-content-center">
+        <h2>Tanks you for sending invitation.</h2>
+        <p id="user"></p>
+    </div>
+    <script>
+        function getUser() {
+            const userStorege = localStorage.getItem("user");
+
+            if (userStorege) {
+                const user = JSON.parse(userStorege);
+                const pUser = document.getElementById("user");
+
+                pUser.innerText = `Name: ${user.name}
+                    Email: ${user.email}
+                    Phone: ${user.phone}
+                `;
+
+            }
+            else {
+                console.log("Value in localStorage not found");
+            }
+        }
+
+        getUser();
+    </script>
+</body>
+</html>
